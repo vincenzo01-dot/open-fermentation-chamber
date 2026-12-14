@@ -31,9 +31,21 @@ This project bridges applied physics and embedded systems to democratize lab-gra
 
 > **Electrical Safety Warning:** This build involves switching 110V/230V AC mains power (refrigerator compressor and heating cable). Mains wiring must be properly insulated, grounded, fused, and enclosed in a non-conductive junction box. Only work on mains circuits if qualified to do so safely.
 
-![Wiring Diagram](docs/wiring-diagram.png)
+![Wiring Diagram](docs/wiring-diagram.jpeg)
 
-*(If your schematic is stored in `docs/`, ensure the filename matches `wiring-diagram.png` so it renders automatically above.)*
+*(If your schematic is stored in `docs/`, ensure the filename matches `wiring-diagram.jpeg` so it renders automatically above.)*
+
+### Default GPIO Pinout (`ESP32-S3 DevKitC-1`)
+
+| Signal / Peripheral | GPIO Pin | Notes |
+| :--- | :--- | :--- |
+| **SHT31 SDA** | `GPIO 8` | I²C Data line |
+| **SHT31 SCL** | `GPIO 9` | I²C Clock line |
+| **Compressor (SSR-40DA)** | `GPIO 4` | Active-high DC control signal |
+| **Heating Cable (Relay IN1)** | `GPIO 5` | 220V silicone heater control |
+| **Humidifier (Relay IN2)** | `GPIO 6` | 24V ultrasonic mist maker control |
+
+*(Pin assignments are configurable in `firmware/fermentation-chamber.yaml` depending on your specific ESP32-S3 board layout.)*
 
 ## Repository Structure
 
