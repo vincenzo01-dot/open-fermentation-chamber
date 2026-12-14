@@ -1,0 +1,60 @@
+esphome:
+  name: fermentation-chamber
+  friendly_name: Open Fermentation Chamber
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "YOUR_API_ENCRYPTION_KEY"
+
+ota:
+  - platform: esphome
+    password: "YOUR_OTA_PASSWORD"
+
+wifi:
+  ssid: "YOUR_WIFI_SSID"
+  password: "YOUR_WIFI_PASSWORD"
+
+# I2C Bus for SHT31 Temperature & Humidity Probe
+i2c:
+  sda: GPIO8
+  scl: GPIO9
+  scan: true
+  frequency: 100kHz
+
+sensor:
+  - platform: sht3xd
+    address: 0x44
+    temperature:
+      name: "Chamber Temperature"
+      id: chamber_temp
+    humidity:
+      name: "Chamber Humidity"
+      id: chamber_humidity
+    update_interval: 5s
+
+# Actuators matching docs/wiring-diagram.jpg
+switch:
+  - platform: gpio
+    pin: GPIO4
+    name: "Compressor SSR"
+    id: compressor_relay
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: GPIO5
+    name: "Silicone Heater Relay"
+    id: heater_relay
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: GPIO6
+    name: "Ultrasonic Humidifier Relay"
+    id: humidifier_relay
+    restore_mode: ALWAYS_OFF
