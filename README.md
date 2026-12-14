@@ -31,9 +31,9 @@ This project bridges applied physics and embedded systems to democratize lab-gra
 
 > **Electrical Safety Warning:** This build involves switching 110V/230V AC mains power (refrigerator compressor and heating cable). Mains wiring must be properly insulated, grounded, fused, and enclosed in a non-conductive junction box. Only work on mains circuits if qualified to do so safely.
 
-![Wiring Diagram](docs/wiring-diagram.jpeg)
+![Wiring Diagram](docs/wiring-diagram.jpg)
 
-*(If your schematic is stored in `docs/`, ensure the filename matches `wiring-diagram.jpeg` so it renders automatically above.)*
+*(If your schematic is stored in `docs/`, ensure the filename matches `wiring-diagram.jpg` so it renders automatically above.)*
 
 ### Default GPIO Pinout (`ESP32-S3 DevKitC-1`)
 
